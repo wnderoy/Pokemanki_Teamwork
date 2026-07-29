@@ -127,9 +127,9 @@ class Trades:
             tradePokemonList.append(create_pokemon(name="Egg", level=1, rarity=rarity, nickname=None))
         tradePokemonList = generate_by_rarity(tradePokemonList)
         # Make all S-rank Pokemon into Eggs
-        for pokemon in tradePokemonList:
-            if pokemon["rarity"] == "S":
-                pokemon["name"] = "Egg"
+        #for pokemon in tradePokemonList:
+            #if pokemon["rarity"] == "S":
+                #pokemon["name"] = "Egg"
         save_synced_conf("trades", tradePokemonList)
         save_synced_conf("trades_date", dt.today().strftime("%d/%m/%Y"))
         return tradePokemonList

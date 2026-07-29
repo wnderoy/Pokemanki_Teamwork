@@ -16,6 +16,7 @@ from ..pokemon import *
 from ..features.trades import Trades
 from ..features.egg_exchange import EggExchange
 from ..custom_py.more_info import show_more_info
+from ..gui.pokedex_dialog import open_pokedex
 
 # Global variables
 tradeclass = object()
@@ -38,6 +39,7 @@ def build_menu() -> None:
     resetaction = QAction("&Reset", mw)
     tradeaction = QAction("&Trade", mw)
     eggexchangeaction = QAction("&Egg Exchange", mw)
+    pokedexaction = QAction("&Pokédex", mw)
     prestigeaction = QAction("&Prestige Pokémon", mw)
     unprestigeaction = QAction("&Unprestige Pokémon", mw)
 
@@ -61,6 +63,7 @@ def build_menu() -> None:
     qconnect(resetaction.triggered, reset_pokemanki)
     qconnect(tradeaction.triggered, tradeclass.open)
     qconnect(eggexchangeaction.triggered, eggexchangeclass.open)
+    qconnect(pokedexaction.triggered, open_pokedex)
     qconnect(prestigeaction.triggered, PrestigePokemon)
     qconnect(unprestigeaction.triggered, UnprestigePokemon)
     qconnect(everstoneaction.triggered, giveEverstone)
@@ -103,6 +106,7 @@ def build_menu() -> None:
     # Add trade and egg exchange actions
     mw.pokemenu.addAction(tradeaction)
     mw.pokemenu.addAction(eggexchangeaction)
+    mw.pokemenu.addAction(pokedexaction)
     mw.pokemenu.addAction(resetaction)
     mw.pokemenu.addAction(aAbout)
         

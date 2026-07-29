@@ -131,9 +131,9 @@ def _show(
     # ---- Favorite Team Row (max 5 mini-sprites, bottom right) ----
     favorites = [p for p in data if p.get("is_favorite", False)]
     if favorites:
-        if len(favorites) > 5:
+        if len(favorites) > 10:
             random.shuffle(favorites)
-            favorites = favorites[:5]
+            favorites = favorites[:10]
         fav_sprites = []
         for fav in favorites:
             name = fav["name"]
@@ -147,7 +147,7 @@ def _show(
             level = int(fav["level"])
             fav_sprites.append(
                 f'<img src="{src}" title="{nickname} (Lv.{level})" '
-                f'style="height: 30px; margin: 2px; cursor: pointer;" '
+                f'style="height: 32px; margin: 2px; cursor: pointer;" '
                 f'onclick="pycmd(\'select_pokemon:{fav["id"]}\')"/>'
             )
         txt += (

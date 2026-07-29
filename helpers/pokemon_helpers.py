@@ -150,6 +150,8 @@ def load_pokemon_gen_all(
         load_pokemon_gen("pokemon_gen4.csv")
     if get_local_conf()["gen5"]:
         load_pokemon_gen("pokemon_gen5.csv")
+    # Always load Mimikyu (gen 7, B-tier, no evolutions)
+    load_pokemon_gen("pokemon_mimikyu.csv")
 
 # =============================================================================
 # Starter Pokemon
@@ -702,16 +704,16 @@ def _inject_reviewer_bottom_bar():
     favorites = [p for p in pokemon_list if p.get("is_favorite", False)]
     fav_html = ""
     if favorites:
-        if len(favorites) > 5:
+        if len(favorites) > 10:
             random.shuffle(favorites)
-            favorites = favorites[:5]
+            favorites = favorites[:10]
         parts = []
         for fav in favorites:
             fn = get_pokemon_image_name(fav)
             ft = (fav.get("nickname") or fav["name"]).replace("'", " ")
             parts.append(
                 f"<img src='{poke_type}/{fn}.webp' "
-                f"title='{ft} Lv{int(fav['level'])}' style='height:22px;margin:1px;'/>"
+                f"title='{ft} Lv{int(fav['level'])}' style='height:28px;margin:1px;'/>"
             )
         fav_html = f"<div style='display:flex;gap:1px;'>{''.join(parts)}</div>"
 

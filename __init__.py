@@ -17,13 +17,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-import uuid
-
 from aqt import QPushButton, gui_hooks, mw
-# from aqt.utils import showWarning
-
-# from .custom_py.pokemankiConfig import set_gui_hook_rate_this
-# set_gui_hook_rate_this()
 
 from .custom_py.popup.popup_config import set_gui_hook_change_log
 set_gui_hook_change_log()
@@ -31,45 +25,7 @@ set_gui_hook_change_log()
 
 opened = False
 
-# 6 level-1 pokemon to inject if missing from profile
-_INJECT_POKEMON = [
-    {"name": "Abra", "rarity": "C"},
-    {"name": "Chikorita", "rarity": "C"},
-    {"name": "Treecko", "rarity": "C"},
-    {"name": "Gastly", "rarity": "D"},
-    {"name": "Silcoon", "rarity": "D"},
-    {"name": "Zigzagoon", "rarity": "E"},
-]
 
-def _inject_missing_pokemon():
-    """Add the 6 predefined pokemon at level 1 if they don't already exist."""
-    from .helpers.config import get_synced_conf, save_synced_conf
-    from .helpers.pokemon_helpers import create_pokemon
-
-    conf = get_synced_conf()
-    if conf is None:
-        return
-    pokemon_list = conf.get("pokemon_list", [])
-    existing_names = {p["name"] for p in pokemon_list}
-    added = 0
-    for entry in _INJECT_POKEMON:
-        if entry["name"] not in existing_names:
-            new_pkm = create_pokemon(
-                name=entry["name"],
-                level=1,
-                rarity=entry["rarity"],
-                nickname=None,
-            )
-            # Attach to a dummy deck id so it appears in the list
-            # Use a sentinel UUID so it doesn't clash with real deck IDs
-            new_pkm["deck"] = str(uuid.uuid5(uuid.NAMESPACE_DNS, f"injected_{entry['name']}"))
-            pokemon_list.append(new_pkm)
-            existing_names.add(entry["name"])
-            added += 1
-    if added:
-        save_synced_conf("pokemon_list", pokemon_list)
-        print(f"Injected {added} missing pokemon into profile")
-        
 def _ensure_incubator_default():
     """Ensure incubator_egg_id key exists in profile data."""
     from .helpers.config import get_synced_conf, save_synced_conf
@@ -93,8 +49,21 @@ def startup():
     # Initialize hooks (moved from main.py)
     all_gui_hooks_append()
 
-    # One-time injection of 6 missing pokemon at Level 1
-    _inject_missing_pokemon()
+    # Inject Mimikyu at Level 1 if not already in collection
+    from .helpers.config import get_synced_conf, save_synced_conf
+    from .helpers.pokemon_helpers import create_pokemon
+    conf = get_synced_conf()
+    if conf:
+        plist = conf.get("pokemon_list", [])
+        if not any(p["name"] == "Mimikyu" for p in plist):
+            import uuid
+            new_pkm = create_pokemon(name="Mimikyu", level=1, rarity="B")
+            new_pkm["deck"] = str(uuid.uuid5(uuid.NAMESPACE_DNS, "mimikyu"))
+            plist.append(new_pkm)
+            save_synced_conf("pokemon_list", plist)
+            print("Injected Mimikyu into profile")
+
+    # Ensure incubator key exists
     _ensure_incubator_default()
     
     if opened:
